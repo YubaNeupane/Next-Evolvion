@@ -70,12 +70,12 @@ export function Footer() {
                 <Input
                   type="email"
                   placeholder="Enter your email address"
-                  className="flex-1 min-h-[44px] text-base"
+                  className="flex-1 min-h-[44px] text-base bg-background/80 dark:bg-background/60 border-2 border-muted/50 focus:border-primary/60 hover:border-primary/40 transition-all duration-300 rounded-lg px-4 shadow-sm hover:shadow-md focus:shadow-lg backdrop-blur-sm"
                 />
                 <Button
                   type="submit"
                   size="default"
-                  className="px-6 min-h-[44px]"
+                  className="px-6 min-h-[44px] shadow-lg hover:shadow-xl transition-all duration-300"
                 >
                   Subscribe
                 </Button>

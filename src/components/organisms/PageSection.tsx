@@ -172,7 +172,7 @@ export function PageSection({ section, index }: PageSectionProps) {
                 initial={{ opacity: 0, y: 20 }}
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ duration: 0.8, delay: 0.3 }}
-                className="text-xl sm:text-2xl md:text-4xl lg:text-5xl xl:text-6xl font-bold tracking-tight leading-[0.9] bg-gradient-to-r from-foreground via-foreground to-muted-foreground bg-clip-text text-transparent px-4 max-w-full break-words"
+                className="text-2xl sm:text-3xl md:text-4xl lg:text-5xl xl:text-6xl font-bold tracking-tight leading-[0.9] bg-gradient-to-r from-foreground via-foreground to-muted-foreground bg-clip-text text-transparent px-2 sm:px-4 max-w-full break-words text-center"
               >
                 {section.title}
               </motion.h1>
@@ -182,7 +182,7 @@ export function PageSection({ section, index }: PageSectionProps) {
                 initial={{ opacity: 0, y: 20 }}
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ duration: 0.8, delay: 0.4 }}
-                className="text-lg sm:text-xl md:text-2xl text-muted-foreground max-w-3xl mx-auto leading-relaxed px-4"
+                className="text-base sm:text-lg md:text-xl lg:text-2xl text-muted-foreground max-w-3xl mx-auto leading-relaxed px-2 sm:px-4 text-center"
               >
                 {section.content}
               </motion.p>

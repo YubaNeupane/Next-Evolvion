@@ -62,9 +62,9 @@ export function HeroWithMockup() {
   }, []);
 
   return (
-    <section className="relative min-h-screen flex items-center overflow-hidden bg-gradient-to-br from-background via-background to-primary/10">
+    <section className="relative min-h-screen flex items-center overflow-x-hidden bg-gradient-to-br from-background via-background to-primary/10">
       {/* Animated Background */}
-      <div className="absolute inset-0">
+      <div className="absolute inset-0 overflow-hidden">
         <motion.div
           className="absolute inset-0 bg-gradient-to-r from-primary/10 via-accent/5 to-secondary/10"
           animate={{
@@ -77,7 +77,7 @@ export function HeroWithMockup() {
           }}
         />
         {/* Floating particles effect */}
-        <div className="absolute inset-0">
+        <div className="absolute inset-0 overflow-hidden">
           {particles.map((particle) => (
             <motion.div
               key={particle.id}
@@ -100,40 +100,49 @@ export function HeroWithMockup() {
         </div>
       </div>
 
-      <div className="container relative z-10 px-4 py-20">
-        <div className="grid lg:grid-cols-2 gap-12 items-center">
-          {/* Content */}
+      <div className="container relative z-10 px-4 py-20 w-full max-w-full overflow-hidden">
+        <div className="flex flex-col lg:grid lg:grid-cols-2 gap-8 lg:gap-12 items-center">
+          {/* Content - Always visible and centered */}
           <motion.div
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.8 }}
-            className="text-center lg:text-left"
+            className="text-center w-full max-w-2xl mx-auto lg:mx-0 lg:text-left"
           >
-            <h1 className="text-4xl md:text-6xl lg:text-7xl font-bold tracking-tight mb-6">
-              Welcome to{" "}
-              <span className="bg-gradient-to-r from-primary to-secondary bg-clip-text text-transparent">
+            <h1 className="text-3xl sm:text-4xl md:text-5xl lg:text-6xl xl:text-7xl font-bold tracking-tight mb-4 sm:mb-6 leading-tight break-words">
+              <span className="block sm:inline drop-shadow-lg">Welcome to</span>{" "}
+              <span className="bg-gradient-to-r from-primary via-primary to-accent bg-clip-text text-transparent block sm:inline drop-shadow-lg filter">
                 Next Evolvion
               </span>
             </h1>
-            <p className="text-xl md:text-2xl text-muted-foreground mb-8 max-w-2xl">
+            <p className="text-lg sm:text-xl md:text-2xl text-muted-foreground mb-6 sm:mb-8 max-w-2xl mx-auto lg:mx-0">
               Empowering the Future of Software Innovation
             </p>
-            <div className="flex flex-col sm:flex-row gap-4 justify-center lg:justify-start">
-              <Button size="lg" asChild>
-                <Link href="/products">Explore Products</Link>
+            <div className="flex flex-col sm:flex-row gap-3 sm:gap-4 justify-center lg:justify-start max-w-xs sm:max-w-sm mx-auto lg:mx-0">
+              <Button
+                size="lg"
+                asChild
+                className="w-full sm:w-auto text-sm sm:text-base px-6 sm:px-8"
+              >
+                <Link href="/products">Explore</Link>
               </Button>
-              <Button size="lg" variant="outline" asChild>
-                <Link href="/careers">Hire Talent</Link>
+              <Button
+                size="lg"
+                variant="outline"
+                asChild
+                className="w-full sm:w-auto text-sm sm:text-base px-6 sm:px-8"
+              >
+                <Link href="/careers">Hire</Link>
               </Button>
             </div>
           </motion.div>
 
-          {/* Mockup Carousel */}
+          {/* Mockup Carousel - Hidden on small screens */}
           <motion.div
             initial={{ opacity: 0, scale: 0.9 }}
             animate={{ opacity: 1, scale: 1 }}
             transition={{ duration: 0.8, delay: 0.2 }}
-            className="relative"
+            className="relative hidden lg:block w-full max-w-md mx-auto"
             style={{
               transform: `translate(${mousePosition.x * 0.5}px, ${
                 mousePosition.y * 0.5
@@ -146,7 +155,7 @@ export function HeroWithMockup() {
                   delay: 5000,
                 }),
               ]}
-              className="w-full max-w-md mx-auto"
+              className="w-full"
             >
               <CarouselContent>
                 {mockups.map((mockup) => (

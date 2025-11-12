@@ -37,11 +37,25 @@ export function Navbar() {
   const pathname = usePathname();
 
   return (
-    <header className="sticky top-0 z-50 w-full border-b bg-background/95 backdrop-blur supports-[backdrop-filter]:bg-background/60">
+    <header className="sticky top-0 z-50 w-full border-b border-primary/10 bg-background/40 backdrop-blur-xl supports-[backdrop-filter]:bg-background/30">
       <div className="container flex h-16 items-center justify-between px-4">
         {/* Logo */}
-        <Link href="/" className="flex items-center space-x-2">
-          <span className="text-xl font-bold">Next Evolvion</span>
+        <Link href="/" className="flex items-center space-x-2 group">
+          <motion.span
+            className="text-xl font-bold bg-gradient-to-r from-primary via-primary to-accent bg-clip-text text-transparent"
+            whileHover={{ scale: 1.05 }}
+            transition={{ type: "spring", stiffness: 300 }}
+          >
+            Next Evolvion
+          </motion.span>
+          <motion.div
+            className="opacity-0 group-hover:opacity-100 transition-opacity"
+            initial={{ scale: 0 }}
+            whileHover={{ scale: 1 }}
+            transition={{ type: "spring", stiffness: 300 }}
+          >
+            <Sparkles className="h-4 w-4 text-primary" />
+          </motion.div>
         </Link>
 
         {/* Desktop Navigation */}
